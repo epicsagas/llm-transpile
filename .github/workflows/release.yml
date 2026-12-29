@@ -304,7 +304,8 @@ jobs:
       PLAN: ${{ needs.plan.outputs.val }}
       GITHUB_USER: "axo bot"
       GITHUB_EMAIL: "admin+bot@axo.dev"
-    if: ${{ !fromJson(needs.plan.outputs.val).announcement_is_prerelease || fromJson(needs.plan.outputs.val).publish_prereleases }}
+    # The Homebrew formula is withdrawn (project archived), so this job never runs.
+    if: false
     steps:
       - uses: actions/checkout@v7
         with:

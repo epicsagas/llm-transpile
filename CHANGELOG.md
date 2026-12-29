@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-29
+
+Final release. The project is no longer maintained and the repository is archived. See the notice at the top of the README for the measured results behind this decision.
+
+### Deprecated
+
+- The project is archived. No further releases, fixes, or issue responses are planned. The Homebrew formula is withdrawn; the crate stays on crates.io.
+
 ### Fixed
 
 - Read hook: a read of a line range (`offset`, `limit`, `pages`, or a start or end line) is passed to the native read. The hook returned the whole compressed file for any range, so a caller that asked for 40 lines of a large file got none of them.
