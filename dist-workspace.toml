@@ -32,4 +32,4 @@ allow-dirty = ["ci"]
 macos-sign = false
 
 [dist.github-custom-runners]
-aarch64-apple-darwin = "macos-15"
+aarch64-apple-darwin = "macos-26"
