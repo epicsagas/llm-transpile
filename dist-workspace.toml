@@ -30,3 +30,6 @@ github-attestations = true
 create-release = true
 allow-dirty = ["ci"]
 macos-sign = false
+
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"
