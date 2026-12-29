@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Read hook: a read of a line range (`offset`, `limit`, `pages`, or a start or end line) is passed to the native read. The hook returned the whole compressed file for any range, so a caller that asked for 40 lines of a large file got none of them.
+- Read hook: a compressed copy over 50,000 characters is passed to the native read, which pages a large file. The host cut such a reply short and the reader lost the middle of the file. `LLM_TRANSPILE_READ_MAX_CHARS` changes the limit.
+
+### Changed
+
+- Read hook: a copy that saves less than 10 percent of the file is passed to the native read, since the semantic copy drops words. `LLM_TRANSPILE_READ_MIN_SAVING` changes the percentage (0 turns the check off).
+- Read hook: the reply starts with one line that names the file, says that it is the file content and not an error, and says how to get exact text.
+
 ## [0.4.1] — 2026-06-24
 
 ### Summary
