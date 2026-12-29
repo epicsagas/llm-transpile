@@ -21,6 +21,15 @@
 
 </div>
 
+> [!WARNING]
+> **Dieses Projekt wird nicht mehr gepflegt und das Repository wird archiviert.** Weitere Releases, Fehlerbehebungen oder Antworten auf Issues sind nicht geplant. Der Code bleibt unter Apache-2.0 verfügbar, und das veröffentlichte Crate bleibt auf crates.io.
+>
+> **Warum.** Gemessen über 30 Tage realer Agentennutzung (1.119 Aufrufe des Read-Hooks, rund 11,8 Millionen Eingabe-Tokens) erzielte der Hook eine effektive Token-Ersparnis von etwa 2,5 % und nicht die rund 20 %, die das Statistik-Dashboard anzeigte. Etwa 75 % der Aufrufe sparten weniger als 10 % und fielen auf das native Lesen zurück, und die größten „Ersparnisse“ stammten aus Ausgaben über 50.000 Zeichen, die der Hook verwirft. Die verbleibende Ersparnis war verlustbehaftet und betraf Dateien, die Agenten wortgetreu lesen müssen (README, Pläne, Spezifikationen).
+>
+> **Bekanntes Problem, nicht behoben.** Der Standard-Build (ohne das Feature `tiktoken`) rechnet ein PUA-Symbol weiterhin als 1 Token, während echte BPE-Tokenizer dafür 3 Tokens benötigen. Veröffentlichte Binärdateien können daher gewöhnliche Wörter mit 1 Token ersetzen und die tatsächliche Token-Zahl erhöhen. Siehe [docs/EVALUATION.md](../EVALUATION.md). Wer die Bibliothek weiter nutzt, sollte mit `--features tiktoken` bauen.
+>
+> **Was stattdessen verwenden.** Für Coding-Agenten sollte nur das Benötigte abgerufen werden (ein Index der Codestruktur oder eine Dokumentensuche), statt ganze Dateien zu komprimieren. Wer den Read-Hook installiert hat, sollte das Plugin auf jedem Agenten-Host deinstallieren.
+
 Rohdokumente (Markdown, HTML, Klartext) → strukturiertes Brückenformat `<D>?<H><B>` — mit adaptiver Komprimierung, die das Token-Budget einhält.
 
 ---

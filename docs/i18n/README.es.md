@@ -21,6 +21,15 @@
 
 </div>
 
+> [!WARNING]
+> **Este proyecto ya no se mantiene y el repositorio será archivado.** No se prevén más versiones, correcciones ni respuestas a issues. El código sigue disponible bajo Apache-2.0 y el crate publicado permanece en crates.io.
+>
+> **Por qué.** Medido sobre 30 días de uso real con agentes (1.119 llamadas al hook de Read, unos 11,8 millones de tokens de entrada), el hook logró un ahorro efectivo de tokens de aproximadamente el 2,5 %, no el 20 % aproximado que mostraba el panel de estadísticas. Cerca del 75 % de las llamadas ahorró menos del 10 % y recurrió a la lectura nativa, y los mayores "ahorros" procedían de salidas de más de 50.000 caracteres, que el hook descarta. El ahorro restante era con pérdida y afectaba a archivos que los agentes necesitan leer literalmente (README, planes, especificaciones).
+>
+> **Problema conocido, sin corregir.** La compilación por defecto (sin la feature `tiktoken`) sigue contando un símbolo PUA como 1 token, mientras que los tokenizadores BPE reales lo cuentan como 3. Por ello, los binarios publicados pueden sustituir palabras comunes de 1 token y aumentar el número real de tokens. Consulta [docs/EVALUATION.md](../EVALUATION.md). Si sigues usando la biblioteca, compila con `--features tiktoken`.
+>
+> **Qué usar en su lugar.** Para agentes de programación, recupera solo lo necesario (un índice de la estructura del código o una búsqueda en documentos) en lugar de comprimir archivos completos. Si tienes instalado el hook de Read, desinstala el plugin en cada host de agentes.
+
 Documentos en bruto (Markdown, HTML, texto plano) → formato puente estructurado `<D>?<H><B>` — con compresión adaptativa que mantiene el presupuesto de tokens.
 
 ---

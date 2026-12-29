@@ -28,7 +28,7 @@
 >
 > **Known issue, unfixed.** The default build (no `tiktoken` feature) still costs a PUA symbol as 1 token, while real BPE tokenizers cost it as 3. Released binaries can therefore substitute ordinary 1-token words and increase the real token count. See [docs/EVALUATION.md](docs/EVALUATION.md). If you keep using the library, build with `--features tiktoken`.
 >
-> **What to use instead.** For coding agents, retrieve only what is needed (a code-structure index or document search) instead of compressing whole files. If you have the Read hook installed, uninstall the plugin from each agent host. Translated READMEs under `docs/i18n/` do not carry this notice.
+> **What to use instead.** For coding agents, retrieve only what is needed (a code-structure index or document search) instead of compressing whole files. If you have the Read hook installed, uninstall the plugin from each agent host.
 
 Raw documents (Markdown, HTML, plain text) → structured bridge format `<D>?<H><B>` — with adaptive compression that keeps you under token budget.
 
